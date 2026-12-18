@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn the stack data structure through an interactive bracket checker, stack operations, Python examples, and a quiz.">
+  <title>Stack Lab | Learn Stacks</title>
+  <style>
+/* AI-assisted reference stylesheet. */
+:root{--ink:#122d48;--muted:#4a647a;--blue:#ccecff;--light:#edf8ff;--sky:#73c5f6;--deep:#105c91;--yellow:#ffda55;--yellow-light:#fff6cc;--paper:#fff;--line:#c9dfec;--success:#0a6f48;--error:#a93037;--shadow:0 12px 35px #1d527110;scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 "Segoe UI",Arial,sans-serif}a{color:inherit}button,input{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #176c9f;outline-offset:3px}h1,h2,h3,p{margin-top:0}h2{font-size:clamp(1.8rem,3.8vw,3rem);line-height:1.1;letter-spacing:-.055em;margin-bottom:15px}h3{font-size:1.15rem;line-height:1.3;letter-spacing:-.015em;margin-bottom:8px}p{color:var(--muted);margin-bottom:14px}code,pre{font-family:Consolas,"Courier New",monospace}code{font-size:.95em}a{text-decoration:none}.wrap{max-width:1160px;margin:0 auto;padding-left:28px;padding-right:28px}.site-header{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);background:#fff}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:30px}.brand{font-size:1.7rem;font-weight:800;letter-spacing:-.08em;display:inline-flex;align-items:center;gap:4px;line-height:1;color:var(--ink)}.brand>span:last-child{color:var(--deep)}.logo{display:flex;flex-direction:column;gap:3px;margin-right:7px;transform:rotate(-7deg)}.logo i{width:22px;height:6px;border:1px solid #77b7dc;border-radius:3px;background:var(--blue)}.logo i:first-child{background:var(--yellow);border-color:#d8b742}.nav nav{display:flex;gap:26px;align-items:center;font-size:.94rem;font-weight:600}.nav nav a:hover{color:var(--deep);text-decoration:underline}.hero{background:linear-gradient(110deg,#edf8ff 0%,#d6efff 77%);border-bottom:1px solid var(--line);padding:76px 0 70px}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:65px}.kicker{font-size:.79rem;letter-spacing:.12em;font-weight:800;color:var(--deep);margin-bottom:14px;display:block}.hero h1{font-size:clamp(3.7rem,8vw,6.25rem);font-weight:850;letter-spacing:-.085em;line-height:.96;margin-bottom:25px}.hero h1 span{color:#237cac}.lead{font-size:1.14rem;max-width:550px;line-height:1.65;margin-bottom:28px}.actions,.control-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.button{display:inline-flex;justify-content:center;align-items:center;min-height:44px;border:1px solid transparent;padding:10px 17px;border-radius:9px;line-height:1.25;font-size:.94rem;font-weight:700;white-space:nowrap;transition:background .15s,transform .15s}.button:hover:not(:disabled){transform:translateY(-1px)}.primary{background:var(--yellow);color:#263a48;border-color:#edd168}.primary:hover:not(:disabled){background:#ffd133}.secondary{background:white;border-color:#bdd4e3;color:var(--deep)}.secondary:hover:not(:disabled){background:var(--light)}.text-button{background:transparent;color:var(--deep);border-color:transparent}.hero-diagram{background:#fff;border:1px solid #a8d3ec;border-radius:22px;padding:26px;box-shadow:var(--shadow)}.diagram-top,.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.diagram-top>span:first-child,.small-label{font-size:.75rem;letter-spacing:.1em;font-weight:750;color:var(--muted)}.pill{display:inline-flex;align-items:center;background:var(--light);color:var(--deep);padding:5px 10px;font-size:.78rem;border-radius:30px;white-space:nowrap;font-weight:700}.model{background:#f4faff;border:1px dashed #a4cde4;border-radius:15px;margin-top:20px;padding:20px;display:flex;flex-direction:column;align-items:center}.model-note{display:flex;justify-content:center;gap:28px;font-weight:800;font-size:.95rem;margin-bottom:14px}.push-legend{color:#775a00}.pop-legend{color:var(--deep)}.tower{width:80%;max-width:245px;display:grid;gap:8px}.tower-item{display:flex;justify-content:space-between;align-items:center;background:var(--blue);border:1px solid #80bfe3;border-radius:9px;color:var(--deep);font-size:1.5rem;line-height:1;padding:17px 20px;font-weight:800;box-shadow:0 4px 0 #a6d5f0}.tower-item.top{background:var(--yellow);border-color:#e6c648;color:#544300;box-shadow:0 4px 0 #e7ca59}.tower-item small{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em}.tower-base{height:7px;border-radius:5px;background:#78a6c4;margin-top:7px}.model-caption{font-size:.9rem;margin:18px 0 0;font-weight:600}.section{padding-top:72px;padding-bottom:72px;scroll-margin-top:92px}.section-heading{max-width:780px;margin-bottom:28px}.section-heading>p{font-size:1.05rem;margin-bottom:0}.concept-grid,.comparison-grid,.python-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.plate-card,.operation-card,.comparison,.sample-card,.rule-grid article,.use-grid article{border:1px solid var(--line);border-radius:15px;background:white;padding:24px;box-shadow:var(--shadow)}.plate-card{display:grid;grid-template-columns:145px 1fr;gap:20px;align-items:center}.plate-card p:last-child{margin-bottom:0}.plate-visual{min-height:185px;position:relative;background:var(--light);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}.plate{width:115px;height:36px;border-radius:50%;border:3px solid #83bfdf;box-shadow:0 8px 0 #b5dff7;background:#d9f0ff;position:relative;margin-top:-7px}.plate.p1{background:#ffdf75;border-color:#dfb93b;box-shadow:0 8px 0 #ecc94e;z-index:3}.p2{z-index:2}.p3{z-index:1}.plate-visual span{font-size:.72rem;font-weight:750;text-align:center;margin-top:22px;color:var(--deep)}.op-row{display:grid;grid-template-columns:44px 1fr auto;gap:13px;align-items:center;border-bottom:1px solid #e4eff5;padding:12px 0}.op-row p{font-size:.9rem;margin:0}.op-icon{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:1.4rem;font-weight:800;color:var(--deep);background:var(--blue)}.yellow{background:var(--yellow)!important;color:#514000!important}.blue{background:var(--blue)}.pale{background:var(--light);border:1px solid var(--line)}.note{font-size:.9rem;color:var(--muted);margin-top:14px;margin-bottom:0}.sandbox,.undo-card{margin-top:22px;background:var(--light);border:1px solid var(--line);border-radius:15px;padding:26px;display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center}.sandbox h3,.undo-card h3{font-size:1.55rem}.sandbox-view{text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}.manual-stack,.live-stack{width:95%;min-height:100px;max-height:310px;overflow-y:auto;border:2px dashed #a5cce2;border-top:0;border-radius:0 0 10px 10px;background:#fff;display:flex;flex-direction:column;justify-content:safe flex-end;align-items:stretch;gap:5px;padding:10px}.manual-stack{max-width:200px}.stack-item{background:var(--blue);border:1px solid #96cce9;border-radius:7px;padding:8px 10px;text-align:center;font-weight:800;min-height:38px;overflow-wrap:anywhere}.stack-item.top-item{background:var(--yellow);border-color:#e2c34b;color:#594700}.empty-stack{font-size:.9rem;color:#647f92;text-align:center;margin:auto;padding:18px 4px}.feedback{font-size:.94rem;font-weight:600;color:var(--deep);margin:14px 0 0}input{min-width:0;border:1px solid #9fc5dc;border-radius:8px;padding:11px 12px;background:white;color:var(--ink);height:44px}input#stack-value{width:150px}.lab-band{background:#edf8ff;border-block:1px solid var(--line)}.lab-shell{background:#fff;border:1px solid #bdd6e6;border-radius:20px;box-shadow:var(--shadow);overflow:hidden}.lab-controls{padding:24px 26px;border-bottom:1px solid var(--line);background:#f7fcff}.lab-controls label{font-weight:750;color:var(--ink);display:block;margin-bottom:8px}.lab-controls input{flex:1;font-family:Consolas,monospace;font-size:1.1rem}.presets{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:11px;font-size:.86rem;color:var(--muted)}.preset{border:1px solid var(--line);border-radius:6px;background:#fff;padding:4px 10px;font:inherit;font-family:Consolas,monospace;color:var(--deep)}.preset:hover{background:var(--yellow-light)}.lab-layout{display:grid;grid-template-columns:1.6fr 1fr}.trace-area{padding:26px}.stack-panel{padding:26px;background:#f7fcff;border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center}.stack-panel .panel-head{width:100%;margin-bottom:20px}.panel-head h3{margin:0;font-size:1.18rem}.characters{display:flex;gap:8px;flex-wrap:wrap;align-content:start;margin:23px 0;min-height:56px}.char{width:43px;height:48px;display:grid;place-items:center;border:1px solid #c8dfed;border-radius:8px;background:#f4f9fc;color:#7a93a6;font:700 1.45rem/1 Consolas,monospace}.char.done{background:var(--blue);color:#25648d;border-color:#a3cfe9}.char.active{background:var(--yellow);border-color:#e1bf3f;color:#4d3901;box-shadow:0 3px 0 #d8ba52}.char.error{background:#ffe8e7;border-color:#e2a6a5;color:var(--error)}.message-box{padding:20px;background:var(--light);border:1px solid var(--line);border-radius:11px;min-height:137px;margin-bottom:19px}.message-box.good{background:#e8f7ed;border-color:#b6dfc5}.message-box.bad{background:#fff0ee;border-color:#edc6c2}.action-label{font-size:.72rem;letter-spacing:.115em;font-weight:850;color:var(--deep)}.message-box h3{font-size:1.28rem;margin:5px 0 7px}.message-box p{margin-bottom:0}.progress-track{height:7px;border-radius:8px;background:#e1eff7;overflow:hidden;margin-bottom:18px}.progress-track div{width:0;height:100%;background:#2c8bc4;transition:width .2s}.legend{display:flex;gap:15px;margin-top:18px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.done-dot{background:var(--blue)}.active-dot{background:var(--yellow)}.unread-dot{background:#edf4f6;border:1px solid #c8dfed}.live-stack{width:90%;max-width:210px;min-height:200px;flex-grow:1;gap:7px;margin:7px 0}.live-stack .stack-item{font-family:Consolas,monospace;font-size:1.4rem;padding:9px}.stack-hint{font-size:.85rem;text-align:center;margin:14px 0 0;max-width:240px}.trace-log{border-top:1px solid var(--line);padding:20px 26px}.trace-log h3{font-size:1rem}.history-row{display:grid;grid-template-columns:35px 80px 1fr;gap:10px;align-items:center;font-size:.9rem;padding:6px 0;border-bottom:1px solid #eef4f7}.history-row:last-child{border:0}.history-num{font-size:.8rem;color:var(--muted)}.history-action{font-weight:700;color:var(--deep)}.muted{color:var(--muted);margin:0}.rule-grid,.use-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:22px}.rule-grid article{box-shadow:none}.rule-grid h3{margin-top:13px}.rule-grid p,.use-grid p{margin-bottom:0}.python-grid{grid-template-columns:1.3fr .7fr;align-items:start}.code-card{border-radius:15px;overflow:hidden;background:#143149;color:#ecf7ff;box-shadow:var(--shadow)}.code-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid #36546a;font-weight:700}.code-head>span{margin-right:auto}.code-head i{display:inline-block;width:10px;height:10px;background:var(--yellow);border-radius:50%;margin-right:6px}.code-button{color:#ecf7ff;background:#284a64;border:1px solid #4c6d85;font-size:.8rem;min-height:34px;padding:6px 10px}.code-card pre{margin:0;padding:18px;overflow:auto;font-size:.88rem;line-height:1.58;max-height:610px}.output{margin:0 0 23px;white-space:pre-wrap;background:var(--ink);color:#e2f5ff;padding:16px;border-radius:8px;font-size:.89rem;line-height:1.7}.explain-list{padding-left:20px;color:var(--muted)}.explain-list li{margin-bottom:8px}.sample-card .button{margin-top:17px}.table-card{overflow-x:auto;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}table{border-collapse:collapse;width:100%;min-width:650px;text-align:left}thead{background:var(--blue)}th,td{padding:14px 16px;border-bottom:1px solid var(--line);font-size:.94rem}tbody th{font-weight:700}td{font-family:Consolas,monospace;font-size:.9rem}td:nth-child(2),td:nth-child(3){background:#f7fcff}.table-card .note{padding:15px 20px;margin:0}.comparison-grid{margin-top:20px}.code-chip{background:var(--light);border:1px solid var(--line);padding:7px 12px;border-radius:7px;font: .92rem/1.5 Consolas,monospace;margin-top:9px}.mini-flow{display:flex;align-items:center;gap:5px;margin-top:12px;font-size:.81rem}.mini-flow b{width:90px}.mini-flow span{width:30px;height:30px;display:grid;place-items:center;background:var(--blue);border-radius:6px;font-weight:800}.mini-flow em{font-style:normal;color:var(--muted);margin-left:8px}.use-band{background:var(--light);border-block:1px solid var(--line)}.use-grid{margin-top:0}.use-symbol{background:var(--yellow);width:48px;height:48px;display:grid;place-items:center;border-radius:12px;font-weight:800;font-size:1.3rem;color:#5c490c;margin-bottom:15px}.undo-card{background:white}.undo-shapes{background:var(--light);border:1px dashed #a9cfe6;border-radius:12px;min-height:120px;display:flex;align-content:center;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:13px}.shape{width:35px;height:35px;background:#79c9f5;border-radius:7px;border:1px solid #5bb6e9}.shape:nth-child(3n+1){background:var(--yellow);border-color:#dcbc4b;border-radius:50%}.shape:nth-child(3n+2){border-radius:50% 50% 7px 7px}.quiz-head{display:flex;justify-content:space-between;align-items:center;background:var(--light);border:1px solid var(--line);border-radius:11px;padding:14px 18px;margin-bottom:18px}.quiz-list{display:grid;grid-template-columns:1fr 1fr;gap:15px}.quiz-item{border:1px solid var(--line);border-radius:12px;padding:19px}.quiz-item h3{font-size:1rem;margin-bottom:13px}.choice{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);padding:9px 12px;border-radius:7px;margin-top:7px;color:var(--ink);font-size:.94rem}.choice:hover{background:var(--light)}.choice.correct{background:#e5f7ec;border-color:#75bd94;color:#126946}.choice.incorrect{background:#fff0ee;border-color:#e1a49e;color:#a93037}.quiz-feedback{margin:10px 0 0;font-size:.87rem;font-weight:600;min-height:20px}.quiz-feedback.good{color:var(--success)}.quiz-feedback.bad{color:var(--error)}footer{background:#153a55;color:#e7f6ff;padding:40px 0}footer .brand{color:#fff}footer .brand>span:last-child{color:#9cdbff}footer p,footer li{color:#c6e3f5;font-size:.9rem}footer p{margin-top:15px}footer h3{color:#fff}footer ol{margin:0;padding-left:20px}footer li{margin-bottom:7px}footer li a:hover{text-decoration:underline}.footer-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.noscript{padding:15px;background:var(--yellow);color:var(--ink);text-align:center}
+@media(max-width:900px){.hero{padding:48px 0}.hero-grid{gap:30px}.hero h1{font-size:4.8rem}.nav nav{gap:12px;font-size:.85rem}.plate-card{grid-template-columns:1fr}.plate-visual{min-height:140px}.concept-grid,.python-grid{gap:14px}.lab-layout{grid-template-columns:1.4fr 1fr}.section{padding-top:55px;padding-bottom:55px}.trace-area,.stack-panel{padding:18px}.step-buttons{gap:7px}.button{padding:10px 13px}.comparison-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.wrap{padding-left:17px;padding-right:17px}.site-header{position:static}.nav{display:block;padding-top:17px;padding-bottom:13px}.nav nav{margin-top:14px;overflow-x:auto;padding:4px 0;white-space:nowrap;gap:16px}.hero-grid,.concept-grid,.python-grid,.comparison-grid,.sandbox,.undo-card,.footer-grid,.quiz-list{grid-template-columns:1fr}.hero h1{font-size:4.4rem}.hero-diagram{padding:19px}.hero{padding:35px 0}.section{padding-top:44px;padding-bottom:44px;scroll-margin-top:15px}.rule-grid,.use-grid{grid-template-columns:1fr}.lab-layout{grid-template-columns:1fr}.stack-panel{border-left:0;border-top:1px solid var(--line)}.lab-controls,.trace-area,.trace-log,.stack-panel{padding:18px}.characters{gap:5px}.char{width:36px;height:42px;font-size:1.2rem}.lab-controls input{flex-basis:100%}.plate-card{grid-template-columns:1fr}.plate-card,.operation-card,.sample-card{padding:18px}.sandbox,.undo-card{padding:18px}.code-card pre{font-size:.79rem}.footer-grid{gap:24px}.quiz-head{gap:12px}.stack-item{padding:6px}.live-stack{min-height:140px}.hero h1 br:nth-child(2){display:none}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+</style>
+  
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Stack Lab home"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>stack<span>lab.</span></a>
+      <nav aria-label="Sections"><a href="#theory">How it works</a><a href="#lab">Interactive lab</a><a href="#python">Python</a><a href="#complexity">Complexity</a><a href="#quiz">Quiz</a></nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">DATA STRUCTURES &amp; ALGORITHMS · TOPIC 10</p>
+          <h1>Stacks.<br><span>Last in,<br>first out.</span></h1>
+          <p class="lead">One end. Three simple operations. Learn how a stack remembers the most recent item, matches brackets, and makes undo possible.</p>
+          <div class="actions"><a class="button primary" href="#lab">Try the bracket checker</a><a class="button secondary" href="#theory">Learn the concept</a></div>
+        </div>
+        <div class="hero-diagram" aria-label="A diagram of a stack, with C at the top, B in the middle, and A at the bottom.">
+          <div class="diagram-top"><span>STACK MODEL</span><span class="pill">LIFO</span></div>
+          <div class="model">
+            <div class="model-note"><span class="push-legend">+ Push</span><span class="pop-legend">− Pop</span></div>
+            <div class="tower">
+              <div class="tower-item top">C <small>top</small></div>
+              <div class="tower-item">B</div>
+              <div class="tower-item">A <small>base</small></div>
+              <div class="tower-base"></div>
+            </div>
+            <p class="model-caption">C entered last. C leaves first.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="theory">
+      <div class="section-heading"><span class="kicker">THE CONCEPT</span><h2>Why use a stack?</h2><p>A stack is a linear data structure. Items enter and leave at the same end, called the <strong>top</strong>. The oldest item stays at the bottom.</p></div>
+      <div class="concept-grid">
+        <article class="plate-card">
+          <div class="plate-visual" aria-label="Three plates stacked on top of one another"><div class="plate p1"></div><div class="plate p2"></div><div class="plate p3"></div><span>Take the top plate first</span></div>
+          <div><h3>Think of a pile of plates</h3><p>You place a new plate on top. To take a plate, you remove the top one. The plate added last comes out first. This is <strong>LIFO</strong> (Last In, First Out).</p><p>A stack solves problems where the newest unfinished task must be handled first.</p></div>
+        </article>
+        <article class="operation-card">
+          <h3>Three main operations</h3>
+          <div class="op-row"><span class="op-icon yellow">+</span><div><strong>Push</strong><p>Add an item to the top.</p></div><code>append(x)</code></div>
+          <div class="op-row"><span class="op-icon blue">−</span><div><strong>Pop</strong><p>Remove and return the top item.</p></div><code>pop()</code></div>
+          <div class="op-row"><span class="op-icon pale">?</span><div><strong>Peek</strong><p>Read the top without removing it.</p></div><code>[-1]</code></div>
+          <p class="note">If the stack is empty, pop and peek cannot return an item. Check for emptiness first.</p>
+        </article>
+      </div>
+      <div class="sandbox">
+        <div><p class="kicker">TRY THE OPERATIONS</p><h3>Build your own stack</h3><p>Push a value, pop the newest one, or peek at the top.</p><div class="control-row"><label class="sr-only" for="stack-value">Value to push</label><input id="stack-value" maxlength="18" placeholder="Enter a value" value="30"><button id="push" class="button primary">Push</button><button id="pop" class="button secondary">Pop</button><button id="peek" class="button secondary">Peek</button><button id="reset-stack" class="button text-button">Reset</button></div><p class="feedback" id="stack-message" aria-live="polite">Start with 10 and 20. The top is 20.</p></div>
+        <div class="sandbox-view"><span class="small-label">TOP</span><div id="manual-stack" class="manual-stack" aria-live="polite"></div><span class="small-label">BOTTOM</span></div>
+      </div>
+    </section>
+
+    <section class="lab-band" id="lab">
+      <div class="wrap section">
+        <div class="section-heading"><span class="kicker">INTERACTIVE EXAMPLE</span><h2>Will these brackets match?</h2><p>Opening brackets wait on a stack. Each closing bracket must match the latest opening bracket. Follow all six characters of <code>{[()]}</code> one by one, or test your own expression.</p></div>
+        <div class="lab-shell">
+          <div class="lab-controls">
+            <label for="expression">Expression</label>
+            <div class="control-row"><input id="expression" value="{[()]}" maxlength="80" spellcheck="false" autocomplete="off"><button id="start" class="button primary">Load expression</button></div>
+            <div class="presets"><span>Try:</span><button data-example="{[()]}" class="preset">{[()]}</button><button data-example="([)]" class="preset">([)]</button><button data-example="((a+b)" class="preset">((a+b)</button></div>
+          </div>
+          <div class="lab-layout">
+            <div class="trace-area">
+              <div class="panel-head"><h3>Expression trace</h3><span id="step-count" class="pill">Step 0 of 6</span></div>
+              <div id="characters" class="characters" aria-label="Expression characters"></div>
+              <div id="message-box" class="message-box" aria-live="polite"><span id="action-label" class="action-label">READY</span><h3 id="step-title">Start with an empty stack</h3><p id="step-detail">Select Next to read the first character.</p></div>
+              <div class="progress-track" role="progressbar" aria-label="Characters processed" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div id="progress"></div></div>
+              <div class="control-row step-buttons"><button id="previous" class="button secondary">Previous</button><button id="next" class="button primary">Next step</button><button id="finish" class="button secondary">Check all</button><button id="restart" class="button text-button">Restart</button></div>
+              <div class="legend"><span><i class="done-dot"></i>Read</span><span><i class="active-dot"></i>Current</span><span><i class="unread-dot"></i>Not read</span></div>
+            </div>
+            <div class="stack-panel">
+              <div class="panel-head"><h3>Live stack</h3><span id="stack-size" class="pill">0 items</span></div>
+              <span class="small-label">TOP</span><div class="live-stack" id="live-stack" aria-label="Opening bracket stack" aria-live="polite"></div><span class="small-label">BOTTOM</span>
+              <p id="stack-hint" class="stack-hint">An empty stack is ready for a new opening bracket.</p>
+            </div>
+          </div>
+          <div class="trace-log"><h3>Steps completed</h3><div id="history"><p class="muted">No characters processed yet.</p></div></div>
+        </div>
+        <div class="rule-grid">
+          <article><span class="op-icon yellow">{</span><h3>Opening bracket</h3><p>Push <code>(</code>, <code>[</code>, or <code>{</code> onto the stack.</p></article>
+          <article><span class="op-icon blue">}</span><h3>Closing bracket</h3><p>Match the top opening bracket, then pop it. A mismatch or an empty stack means invalid.</p></article>
+          <article><span class="op-icon pale">✓</span><h3>End of input</h3><p>Valid only when the stack is empty. Non-bracket characters are ignored.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="python">
+      <div class="section-heading"><span class="kicker">PYTHON IMPLEMENTATION</span><h2>See the same logic in Python.</h2><p>A list stores the items. The last list position is the top of the stack. The bracket checker uses this class to match pairs.</p></div>
+      <div class="python-grid">
+        <div class="code-card"><div class="code-head"><span><i></i> stack.py</span><button class="button code-button" id="copy-code">Copy code</button><a class="button code-button" href="data:text/plain;base64,IyBBSS1hc3Npc3RlZCByZWZlcmVuY2UgaW1wbGVtZW50YXRpb24uIFJldmlldyBhbmQgYWRhcHQgZm9yIHlvdXIgb3duIHN1Ym1pc3Npb24uCgpjbGFzcyBTdGFjazoKICAgIGRlZiBfX2luaXRfXyhzZWxmKToKICAgICAgICBzZWxmLml0ZW1zID0gW10gICMgU3RhcnQgd2l0aCBhbiBlbXB0eSBsaXN0LgoKICAgIGRlZiBwdXNoKHNlbGYsIGl0ZW0pOgogICAgICAgIHNlbGYuaXRlbXMuYXBwZW5kKGl0ZW0pICAjIEFkZCBhbiBpdGVtIGF0IHRoZSB0b3AuCgogICAgZGVmIHBvcChzZWxmKToKICAgICAgICBpZiBzZWxmLmlzX2VtcHR5KCk6CiAgICAgICAgICAgIHJhaXNlIEluZGV4RXJyb3IoIlN0YWNrIGlzIGVtcHR5IikKICAgICAgICByZXR1cm4gc2VsZi5pdGVtcy5wb3AoKSAgIyBSZW1vdmUgYW5kIHJldHVybiB0aGUgdG9wIGl0ZW0uCgogICAgZGVmIHBlZWsoc2VsZik6CiAgICAgICAgaWYgc2VsZi5pc19lbXB0eSgpOgogICAgICAgICAgICByYWlzZSBJbmRleEVycm9yKCJTdGFjayBpcyBlbXB0eSIpCiAgICAgICAgcmV0dXJuIHNlbGYuaXRlbXNbLTFdICAjIFJlYWQgdGhlIHRvcCB3aXRob3V0IHJlbW92aW5nIGl0LgoKICAgIGRlZiBpc19lbXB0eShzZWxmKToKICAgICAgICByZXR1cm4gbGVuKHNlbGYuaXRlbXMpID09IDAKCgpkZWYgYnJhY2tldHNfbWF0Y2goZXhwcmVzc2lvbik6CiAgICBzdGFjayA9IFN0YWNrKCkKICAgIHBhaXJzID0geyIpIjogIigiLCAiXSI6ICJbIiwgIn0iOiAieyJ9CgogICAgZm9yIGNoYXIgaW4gZXhwcmVzc2lvbjoKICAgICAgICBpZiBjaGFyIGluICIoW3siOgogICAgICAgICAgICBzdGFjay5wdXNoKGNoYXIpICAjIFJlbWVtYmVyIGFuIG9wZW5pbmcgYnJhY2tldC4KICAgICAgICBlbGlmIGNoYXIgaW4gcGFpcnM6CiAgICAgICAgICAgIGlmIHN0YWNrLmlzX2VtcHR5KCkgb3Igc3RhY2sucGVlaygpICE9IHBhaXJzW2NoYXJdOgogICAgICAgICAgICAgICAgcmV0dXJuIEZhbHNlICAjIE5vIG1hdGNoaW5nIG9wZW5pbmcgYnJhY2tldC4KICAgICAgICAgICAgc3RhY2sucG9wKCkgICMgQSBjb3JyZWN0IHBhaXIgaXMgY29tcGxldGUuCgogICAgcmV0dXJuIHN0YWNrLmlzX2VtcHR5KCkgICMgTm8gb3BlbmluZyBicmFja2V0cyBtYXkgcmVtYWluLgoKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICBzdGFjayA9IFN0YWNrKCkKICAgIHN0YWNrLnB1c2goMTApCiAgICBzdGFjay5wdXNoKDIwKQogICAgcHJpbnQoIlBlZWs6Iiwgc3RhY2sucGVlaygpKQogICAgcHJpbnQoIlBvcDoiLCBzdGFjay5wb3AoKSkKICAgIHByaW50KCJSZW1haW5pbmc6Iiwgc3RhY2suaXRlbXMpCgogICAgZm9yIGV4cHJlc3Npb24gaW4gWyJ7WygpXX0iLCAiKFspXSIsICIoKGErYikiXToKICAgICAgICBwcmludChleHByZXNzaW9uLCAiLT4iLCBicmFja2V0c19tYXRjaChleHByZXNzaW9uKSkK" download="stack.py">Download .py</a></div><pre><code id="python-code">Loading code…</code></pre></div>
+        <div class="sample-card"><h3>Sample output</h3><pre class="output">Peek: 20
+Pop: 20
+Remaining: [10]
+{[()]} -&gt; True
+([)] -&gt; False
+((a+b) -&gt; False</pre><h3>What the code does</h3><ol class="explain-list"><li>Create an empty stack.</li><li>Push every opening bracket.</li><li>For a closing bracket, check the top. Return False if it cannot match.</li><li>Pop every matching opening bracket.</li><li>Return True only when all brackets match.</li></ol></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="complexity">
+      <div class="section-heading"><span class="kicker">BIG-O ANALYSIS</span><h2>How much work does a stack need?</h2><p>Let <code>n</code> be the number of items in a stack or characters in an expression, depending on the operation.</p></div>
+      <div class="table-card"><table><thead><tr><th>Operation</th><th>Best</th><th>Average</th><th>Worst</th><th>Extra space</th></tr></thead><tbody><tr><th>Push (list)</th><td>O(1)</td><td>O(1) amortized*</td><td>O(n)</td><td>O(1) normally; O(n) resize</td></tr><tr><th>Pop (list, end)</th><td>O(1)</td><td>O(1) amortized*</td><td>O(n)</td><td>O(1) normally; O(n) resize</td></tr><tr><th>Peek / is_empty</th><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(1)</td></tr><tr><th>Check brackets</th><td>O(1)</td><td>O(n) full scan</td><td>O(n)</td><td>O(n) worst</td></tr></tbody></table><p class="note">*Python lists may resize and copy their storage, taking O(n) time and temporary O(n) storage in a resize; most push/pop calls are constant-time. Amortized means the cost averaged over a sequence of operations. Bracket checking can reject the first character (best O(1) time and space); a complete scan takes O(n) time. Extra stack space is O(d), where d is maximum nesting depth, ranging from O(1) for shallow inputs to O(n) for deep nesting. Average time depends on the distribution of inputs; for valid expressions it is O(n). The stored stack uses O(n) space for n items.</p></div>
+      <div class="comparison-grid"><article class="comparison"><h3>Python list vs deque</h3><p>Both can act as a stack. A <code>list</code> is simple and fast at its right end. A <code>deque</code> supports fast appends and pops at either end (O(1) end operations). A list can need resizing; a deque is designed for end operations.</p><div class="code-chip">list: append(x) / pop()</div><div class="code-chip">deque: append(x) / pop()</div></article><article class="comparison"><h3>Stack vs queue</h3><p>Choose a stack when the last arrival must leave first; choose a queue when the first arrival must leave first.</p><div class="mini-flow"><b>Stack / LIFO</b><span>A</span><span>B</span><span class="yellow">C</span><em>C leaves</em></div><div class="mini-flow"><b>Queue / FIFO</b><span class="yellow">A</span><span>B</span><span>C</span><em>A leaves</em></div></article></div>
+    </section>
+
+    <section class="use-band"><div class="wrap section"><div class="section-heading"><span class="kicker">REAL SOFTWARE</span><h2>Where stacks are used.</h2></div><div class="use-grid"><article><div class="use-symbol">↶</div><h3>Undo</h3><p>Text editors can keep recent actions on a stack and undo the newest action first.</p></article><article><div class="use-symbol">( )</div><h3>Compilers and editors</h3><p>Stacks help detect unbalanced brackets while analyzing program text or tokens.</p></article><article><div class="use-symbol">ƒ</div><h3>Function calls</h3><p>A call stack tracks active functions. The most recent function returns before its caller continues.</p></article></div><div class="undo-card"><div><h3>Try a tiny undo history</h3><p>Add an action, or undo the latest one.</p><div class="control-row"><button id="add-action" class="button primary">Draw a shape</button><button id="undo-action" class="button secondary">Undo</button></div><p id="undo-message" class="feedback" aria-live="polite">No actions yet.</p></div><div id="undo-shapes" class="undo-shapes" aria-label="Canvas with shapes"></div></div></div></section>
+
+    <section class="wrap section" id="quiz">
+      <div class="section-heading"><span class="kicker">SELF-CHECK</span><h2>Test your understanding.</h2><p>Choose an answer and get instant feedback. You can change your answer at any time.</p></div>
+      <div class="quiz-head"><strong id="score" aria-live="polite">0 of 5 correct</strong><button id="reset-quiz" class="button secondary">Reset quiz</button></div><div id="quiz-list" class="quiz-list"></div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-grid"><div><a class="brand" href="#home"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>stack<span>lab.</span></a><p>DSA Research Project · Topic 10: Stacks</p><a href="data:application/zip;base64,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" download="Stack_Lab_Source.zip" class="button primary">Download source files</a></div><div><h3>Sources</h3><ol><li><a href="https://runestone.academy/ns/books/published/pythonds/BasicDS/toctree.html" target="_blank" rel="noopener">Miller &amp; Ranum, Problem Solving with Algorithms and Data Structures using Python — Basic Data Structures (course textbook)</a></li><li><a href="https://docs.python.org/3/tutorial/datastructures.html" target="_blank" rel="noopener">Python documentation — Data Structures, Using Lists as Stacks</a></li><li><a href="https://docs.python.org/3/library/collections.html#collections.deque" target="_blank" rel="noopener">Python documentation — collections.deque</a></li><li><a href="https://runestone.academy/ns/books/published/pythonds3/BasicDS/Summary.html" target="_blank" rel="noopener">Miller &amp; Ranum, 3rd ed. — Basic Data Structures summary</a></li></ol></div></div></footer>
+  <noscript><p class="noscript">Enable JavaScript to use the interactive demonstrations and quiz.</p></noscript>
+<script>
+// AI-assisted reference implementation for the interactive learning page.
+const byId = id => document.getElementById(id);
+const pairs = {")": "(", "]": "[", "}": "{"};
+
+// Create a snapshot for every character so Previous can restore the old stack.
+function buildTrace(expression) {
+  const chars = Array.from(expression);
+  const stack = [];
+  const frames = [{ index: -1, stack: [], action: "READY", title: "Start with an empty stack", detail: "Select Next to read the first character.", status: "" }];
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    let action, title, detail, status = "";
+    if ("([{".includes(ch)) {
+      stack.push(ch);
+      action = "PUSH";
+      title = "Push " + ch + " onto the stack";
+      detail = "An opening bracket is stored until its matching closing bracket appears.";
+    } else if (Object.prototype.hasOwnProperty.call(pairs, ch)) {
+      if (stack.length === 0 || stack[stack.length - 1] !== pairs[ch]) {
+        action = "MISMATCH";
+        title = "Invalid: cannot match " + ch;
+        detail = stack.length === 0 ? "There is no opening bracket on the stack." : "Expected " + pairs[ch] + " at the top, but found " + stack[stack.length - 1] + ".";
+        frames.push({ index: i, stack: [...stack], action, title, detail, status: "bad" });
+        return frames;
+      }
+      const opening = stack.pop();
+      action = "POP";
+      title = "Match " + opening + " with " + ch;
+      detail = "The top opening bracket matches, so remove it from the stack.";
+    } else {
+      action = "SKIP";
+      title = "Ignore " + (ch.trim() ? ch : "whitespace");
+      detail = "This character is not a bracket. The stack does not change.";
+    }
+    if (i === chars.length - 1) {
+      if (!stack.length) {
+        title += " — balanced!";
+        detail += " All characters are read and the stack is empty.";
+        status = "good";
+      } else {
+        title += " — incomplete";
+        detail += " The input ended, but opening brackets remain on the stack.";
+        status = "bad";
+      }
+    }
+    frames.push({ index: i, stack: [...stack], action, title, detail, status });
+  }
+  if (chars.length === 0) {
+    frames[0] = { index: -1, stack: [], action: "VALID", title: "Balanced: empty expression", detail: "There are no unmatched brackets.", status: "good" };
+  }
+  return frames;
+}
+
+let expression = "{[()]}";
+let frames = buildTrace(expression);
+let step = 0;
+
+function renderStack(target, values) {
+  target.replaceChildren();
+  if (!values.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty-stack";
+    empty.textContent = "Empty stack";
+    target.append(empty);
+    return;
+  }
+  // The last array item is drawn first, at the physical top.
+  [...values].reverse().forEach((value, i) => {
+    const element = document.createElement("div");
+    element.className = "stack-item" + (i === 0 ? " top-item" : "");
+    element.textContent = value;
+    target.append(element);
+  });
+  target.scrollTop = 0;
+}
+
+function renderTrace() {
+  const frame = frames[step];
+  const chars = Array.from(expression);
+  const charPanel = byId("characters");
+  charPanel.replaceChildren();
+  chars.forEach((ch, i) => {
+    const cell = document.createElement("span");
+    cell.className = "char" + (i < frame.index ? " done" : i === frame.index ? " active" : "");
+    if (i === frame.index && frame.action === "MISMATCH") cell.classList.add("error");
+    cell.textContent = ch.trim() ? ch : "␣";
+    charPanel.append(cell);
+  });
+  if (!chars.length) charPanel.textContent = "Empty expression";
+  byId("step-count").textContent = "Step " + (frame.index + 1) + " of " + chars.length;
+  byId("action-label").textContent = frame.action;
+  byId("step-title").textContent = frame.title;
+  byId("step-detail").textContent = frame.detail;
+  byId("message-box").className = "message-box" + (frame.status ? " " + frame.status : "");
+  const percent = chars.length ? 100 * (frame.index + 1) / chars.length : 100;
+  byId("progress").style.width = percent + "%";
+  byId("progress").parentElement.setAttribute("aria-valuenow", Math.round(percent));
+  renderStack(byId("live-stack"), frame.stack);
+  byId("stack-size").textContent = frame.stack.length + (frame.stack.length === 1 ? " item" : " items");
+  byId("stack-hint").textContent = frame.stack.length ? "Top: " + frame.stack[frame.stack.length - 1] + " — the next closing bracket must match this." : "The stack is empty.";
+  byId("previous").disabled = step === 0;
+  byId("next").disabled = step === frames.length - 1;
+  byId("finish").disabled = step === frames.length - 1;
+  const history = byId("history");
+  history.replaceChildren();
+  if (step === 0) {
+    const p = document.createElement("p");
+    p.className = "muted";
+    p.textContent = "No characters processed yet.";
+    history.append(p);
+  }
+  for (let i = 1; i <= step; i++) {
+    const row = document.createElement("div");
+    row.className = "history-row";
+    const number = document.createElement("span");
+    number.className = "history-num";
+    number.textContent = i;
+    const action = document.createElement("span");
+    action.className = "history-action";
+    action.textContent = frames[i].action;
+    const detail = document.createElement("span");
+    detail.textContent = frames[i].title;
+    row.append(number, action, detail);
+    history.append(row);
+  }
+}
+
+function loadExpression(value) {
+  expression = value;
+  byId("expression").value = value;
+  frames = buildTrace(value);
+  step = 0;
+  renderTrace();
+}
+
+byId("start").addEventListener("click", () => loadExpression(byId("expression").value));
+byId("expression").addEventListener("input", event => {
+  expression = event.target.value;
+  frames = buildTrace(expression);
+  step = 0;
+  renderTrace();
+});
+byId("expression").addEventListener("keydown", event => {
+  if (event.key === "Enter") loadExpression(byId("expression").value);
+});
+document.querySelectorAll("[data-example]").forEach(button => {
+  button.addEventListener("click", () => loadExpression(button.dataset.example));
+});
+byId("next").addEventListener("click", () => { if (step < frames.length - 1) step++; renderTrace(); });
+byId("previous").addEventListener("click", () => { if (step > 0) step--; renderTrace(); });
+byId("restart").addEventListener("click", () => { step = 0; renderTrace(); });
+byId("finish").addEventListener("click", () => {
+  // Check the current input immediately, even if the user has not clicked Load.
+  if (byId("expression").value !== expression) loadExpression(byId("expression").value);
+  step = frames.length - 1;
+  renderTrace();
+});
+
+// Explore push, pop and peek independently.
+let manual = ["10", "20"];
+function manualRender(message) {
+  renderStack(byId("manual-stack"), manual);
+  byId("stack-message").textContent = message;
+}
+function pushValue() {
+  const value = byId("stack-value").value.trim();
+  if (!value) return manualRender("Enter a value first.");
+  if (manual.length >= 20) return manualRender("This demo is limited to 20 items.");
+  manual.push(value);
+  manualRender("Pushed " + value + ". It is now the top item.");
+  byId("stack-value").value = "";
+}
+byId("push").addEventListener("click", pushValue);
+byId("stack-value").addEventListener("keydown", e => { if (e.key === "Enter") pushValue(); });
+byId("pop").addEventListener("click", () => {
+  manualRender(manual.length ? "Popped " + manual.pop() + " from the stack." : "The stack is empty. Nothing to pop.");
+});
+byId("peek").addEventListener("click", () => {
+  manualRender(manual.length ? "Top item: " + manual[manual.length - 1] + ". Nothing was removed." : "The stack is empty. Nothing to peek at.");
+});
+byId("reset-stack").addEventListener("click", () => {
+  manual = ["10", "20"];
+  manualRender("Start with 10 and 20. The top is 20.");
+});
+
+// A miniature undo history: the last shape added is the first removed.
+let actions = [];
+function drawActions(message) {
+  const canvas = byId("undo-shapes");
+  canvas.replaceChildren();
+  for (const action of actions) {
+    const shape = document.createElement("span");
+    shape.className = "shape";
+    shape.setAttribute("aria-label", "Shape " + action);
+    canvas.append(shape);
+  }
+  if (!actions.length) canvas.textContent = "Empty canvas";
+  byId("undo-message").textContent = message;
+}
+byId("add-action").addEventListener("click", () => {
+  if (actions.length >= 15) return drawActions("Canvas full. Undo an action first.");
+  actions.push(actions.length + 1);
+  drawActions("Added shape " + actions.length + " to the history stack.");
+});
+byId("undo-action").addEventListener("click", () => {
+  drawActions(actions.length ? "Undid shape " + actions.pop() + ", the newest action." : "No action to undo.");
+});
+
+// Quiz answer indices are zero-based.
+const questions = [
+  { q: "What does LIFO mean?", options: ["Last In, First Out", "Last In, Final Order", "First In, First Out"], answer: 0, why: "The newest item is removed first." },
+  { q: "Push A, then B, then C. What does pop return?", options: ["A", "C", "B"], answer: 1, why: "C was pushed last, so it is at the top." },
+  { q: "What does peek do?", options: ["Deletes the top item", "Adds a new item", "Reads the top without deleting it"], answer: 2, why: "Peek does not change the stack." },
+  { q: "Is ([)] a balanced expression?", options: ["Yes", "No"], answer: 1, why: "The closing parenthesis cannot match the square bracket at the top." },
+  { q: "What is the worst-case time to check n characters?", options: ["O(1)", "O(n)", "O(n²)"], answer: 1, why: "Each character is processed once, and stack operations are amortized constant time." }
+];
+let answers = questions.map(() => null);
+function renderQuiz() {
+  byId("score").textContent = answers.filter((a, i) => a === questions[i].answer).length + " of " + questions.length + " correct";
+  const list = byId("quiz-list");
+  list.replaceChildren();
+  questions.forEach((question, i) => {
+    const card = document.createElement("article");
+    card.className = "quiz-item";
+    const title = document.createElement("h3");
+    title.textContent = (i + 1) + ". " + question.q;
+    card.append(title);
+    question.options.forEach((option, j) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "choice";
+      if (answers[i] === j) button.classList.add(j === question.answer ? "correct" : "incorrect");
+      button.setAttribute("aria-pressed", answers[i] === j);
+      button.textContent = option;
+      button.addEventListener("click", () => {
+        answers[i] = j;
+        renderQuiz();
+        byId("quiz-list").children[i].querySelectorAll("button")[j].focus();
+      });
+      card.append(button);
+    });
+    const feedback = document.createElement("p");
+    feedback.className = "quiz-feedback";
+    feedback.setAttribute("aria-live", "polite");
+    if (answers[i] !== null) {
+      const correct = answers[i] === question.answer;
+      feedback.classList.add(correct ? "good" : "bad");
+      feedback.textContent = (correct ? "Correct! " : "Not quite. ") + question.why;
+    }
+    card.append(feedback);
+    list.append(card);
+  });
+}
+byId("reset-quiz").addEventListener("click", () => { answers = questions.map(() => null); renderQuiz(); });
+
+// Python is embedded so the code is visible even if index.html opens from disk.
+const pythonSource = "\nclass Stack:\n    def __init__(self):\n        self.items = []  # Start with an empty list.\n\n    def push(self, item):\n        self.items.append(item)  # Add an item at the top.\n\n    def pop(self):\n        if self.is_empty():\n            raise IndexError(\"Stack is empty\")\n        return self.items.pop()  # Remove and return the top item.\n\n    def peek(self):\n        if self.is_empty():\n            raise IndexError(\"Stack is empty\")\n        return self.items[-1]  # Read the top without removing it.\n\n    def is_empty(self):\n        return len(self.items) == 0\n\n\ndef brackets_match(expression):\n    stack = Stack()\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n\n    for char in expression:\n        if char in \"([{\":\n            stack.push(char)  # Remember an opening bracket.\n        elif char in pairs:\n            if stack.is_empty() or stack.peek() != pairs[char]:\n                return False  # No matching opening bracket.\n            stack.pop()  # A correct pair is complete.\n\n    return stack.is_empty()  # No opening brackets may remain.\n\n\nif __name__ == \"__main__\":\n    stack = Stack()\n    stack.push(10)\n    stack.push(20)\n    print(\"Peek:\", stack.peek())\n    print(\"Pop:\", stack.pop())\n    print(\"Remaining:\", stack.items)\n\n    for expression in [\"{[()]}\", \"([)]\", \"((a+b)\"]:\n        print(expression, \"->\", brackets_match(expression))\n";
+byId("python-code").textContent = pythonSource;
+byId("copy-code").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(pythonSource);
+    byId("copy-code").textContent = "Copied!";
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(byId("python-code"));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    byId("copy-code").textContent = "Selected — press Ctrl/Cmd+C";
+  }
+});
+renderTrace();
+manualRender("Start with 10 and 20. The top is 20.");
+drawActions("No actions yet.");
+renderQuiz();
+
+</script>
+</body>
+</html>
